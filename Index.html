@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Método da Bissecção — Zeros de Funções</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1 class="page-title">Método da Bissecção</h1>
+    </header>
+
+    <form id="bisection-form" class="workspace" novalidate>
+      <!-- Coluna Entrada -->
+      <section class="panel-column panel-column--input" aria-labelledby="heading-entrada">
+        <h2 id="heading-entrada" class="panel-heading">Entrada</h2>
+
+        <div class="panel-card panel-card--input">
+          <div class="field-group field-group--centered">
+            <label for="coeficientes" class="field-label">
+              Digite os coeficientes da função
+            </label>
+            <button
+              type="button"
+              id="fill-example"
+              class="field-example"
+              title="Clique para preencher com este exemplo"
+            >
+              EX: x<sup>3</sup> + 0x<sup>2</sup> &minus; 9x + 3
+              <span class="inline-arrow" aria-hidden="true">&longrightarrow;</span>
+              [1 0 -9 3]
+            </button>
+            <input
+              type="text"
+              id="coeficientes"
+              name="coeficientes"
+              class="field-input"
+              placeholder="Ex: 1 0 -9 3"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+            <p id="poly-preview" class="poly-preview" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field-group field-group--centered interval-fieldset">
+            <legend class="field-label">Digite o intervalo de busca</legend>
+
+            <div class="interval-grid">
+              <div class="subfield">
+                <label for="intervalo-menor" class="subfield-label">menor</label>
+                <input
+                  type="text"
+                  id="intervalo-menor"
+                  name="a"
+                  class="field-input field-input--center"
+                  inputmode="decimal"
+                  placeholder="-5"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+
+              <div class="subfield">
+                <label for="intervalo-maior" class="subfield-label">maior</label>
+                <input
+                  type="text"
+                  id="intervalo-maior"
+                  name="b"
+                  class="field-input field-input--center"
+                  inputmode="decimal"
+                  placeholder="5"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field-group field-group--left">
+            <label for="tolerancia" class="field-label field-label--left">
+              Informe o critério de parada
+            </label>
+            <input
+              type="text"
+              id="tolerancia"
+              name="tolerancia"
+              class="field-input field-input--tolerance"
+              inputmode="decimal"
+              placeholder="Ex: 0.0001 ou 1e-6"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <p id="form-error" class="feedback-error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- Seta central (horizontal no desktop, vertical em telas menores) -->
+      <div class="flow-arrow" aria-hidden="true">
+        <svg class="flow-arrow__svg" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="2" y1="12" x2="112" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M104 5L114 12L104 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Coluna Saída -->
+      <section class="panel-column panel-column--output" aria-labelledby="heading-saida">
+        <h2 id="heading-saida" class="panel-heading">Saída</h2>
+
+        <div class="panel-card panel-card--output" aria-live="polite">
+          <div class="output-header">
+            <span class="field-label">Raízes encontradas:</span>
+            <div id="output-summary" class="output-display output-display--placeholder">
+              Aguardando cálculo...
+            </div>
+          </div>
+
+          <div id="output-details" class="output-details">
+            <p class="output-hint">
+              Informe os coeficientes, o intervalo e a tolerância na Entrada e clique no botão verde para calcular.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Botão de ação verde central inferior -->
+      <div class="action-area">
+        <button type="submit" id="btn-calcular" class="btn-calculate">
+          <span class="btn-calculate__text">Calcular</span>
+          <span class="btn-calculate__spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
